@@ -1,15 +1,18 @@
-#include "io/include/io.h"
+#include "io.h"
 
 int main() {
     
     t_log* logger = iniciar_logger("IO.log", "IO.log");
     t_config* config = iniciar_config("io.config");
 
-    char* scheduler_ip = config_get_string_value(config, "SCHEDULER_IP");
-    char* scheduler_port = config_get_string_value(config, "SCHEDULER_PORT");
+    char* kernel_scheduler_ip = config_get_string_value(config, "KERNEL_SCHEDULER_IP");
+    char* kernel_scheduler_port = config_get_string_value(config, "KERNEL_SCHEDULER_PORT");
     
-    int socket_cliente = crear_conexion(scheduler_ip, scheduler_port);
+    int socket_cliente = crear_conexion(kernel_scheduler_ip, kernel_scheduler_port);
     log_info(logger, "Conectado a Kernel Scheduler");
     
+    //-ACA VA EL CODIGO-//
+
+    terminar_programa(socket_cliente, logger, config);
     return 0;
 }

@@ -1,4 +1,4 @@
-#include "cpu/include/cpu.h"
+#include "cpu.h"
 
 int main() {
     
@@ -7,25 +7,28 @@ int main() {
 
     //Conexion con kernel scheduler
 
-    char* scheduler_ip = config_get_string_value(config, "SCHEDULER_IP");
-    char* scheduler_port = config_get_string_value(config, "SCHEDULER_PORT");
+    char* kernel_scheduler_ip = config_get_string_value(config, "KERNEL_SCHEDULER_IP");
+    char* kernel_scheduler_port = config_get_string_value(config, "KERNEL_SCHEDULER_PORT");
     
-    int socket_cliente = crear_conexion(scheduler_ip, scheduler_port);
-    log_info(logger, "Conectado a Kernel Scheduler");
+    int socket_cliente_kernel_scheduler = crear_conexion(kernel_scheduler_ip, kernel_scheduler_port);
+    log_info(logger, "Conectado al Kernel Scheduler");
     
     //Conexion con memory stick
-    char* scheduler_ip = config_get_string_value(config, "MEMORY_STICK_IP");
-    char* scheduler_port = config_get_string_value(config, "MEMORY_STICK_PORT");
+    char* memory_stick_ip = config_get_string_value(config, "MEMORY_STICK_IP");
+    char* memory_stick_port = config_get_string_value(config, "MEMORY_STICK_PORT");
     
-    int socket_cliente = crear_conexion(scheduler_ip, scheduler_port);
-    log_info(logger, "Conectado a Kernel Scheduler");
+    int socket_cliente_memory_stick = crear_conexion(memory_stick_ip, memory_stick_port);
+    log_info(logger, "Conectado al Memory Stick");
 
     //Conexion con kernel memory
-    char* scheduler_ip = config_get_string_value(config, "KERNEL_MEMORY_IP");
-    char* scheduler_port = config_get_string_value(config, "KERNEL_MEMORY_PORT");
+    char* kernel_memory_ip = config_get_string_value(config, "KERNEL_MEMORY_IP");
+    char* kernel_memory_port = config_get_string_value(config, "KERNEL_MEMORY_PORT");
     
-    int socket_cliente = crear_conexion(scheduler_ip, scheduler_port);
-    log_info(logger, "Conectado a Kernel Scheduler");
+    int socket_cliente = crear_conexion(kernel_memory_ip, kernel_memory_port);
+    log_info(logger, "Conectado al Kernel Memory");
+
+    //TODO finalizar conexiones, loggers, configs
+    //terminar_programa(socket_cliente_kernel_scheduler,)
 
     return 0;
 }

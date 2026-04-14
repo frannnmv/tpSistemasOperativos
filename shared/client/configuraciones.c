@@ -1,4 +1,4 @@
-#include "shared/include/configuraciones.h"
+#include "configuraciones.h"
 
 t_log* iniciar_logger(char* file_name, char* logger_name) {
 	
@@ -11,6 +11,21 @@ t_log* iniciar_logger(char* file_name, char* logger_name) {
 	}
 
 	return log;
+}
+
+void leer_consola(t_log* logger)
+{
+	char* leido;
+
+	leido = readline("> ");
+
+	while (strcmp(leido, "") != 0) {
+		log_info(logger, "%s", leido);
+		free(leido);
+		leido = readline("> ");
+	}
+
+	free(leido); 
 }
 
 

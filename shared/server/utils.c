@@ -1,4 +1,4 @@
-#include "shared/include/utils_servidor.h"
+#include "utils.h"
 
 int iniciar_servidor(void) {
 
@@ -11,7 +11,7 @@ int iniciar_servidor(void) {
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_family = AF_INET;
 	hints.ai_socktype = SOCK_STREAM;
-	hints.ai_flags = AI_PASSIVE;
+	hints.ai_flags = AI_PASSIVE; //va por que es de escucha
 
 	err = getaddrinfo(NULL, PUERTO, &hints, &server_info);
     if(err < 0) {
@@ -30,7 +30,8 @@ int iniciar_servidor(void) {
         abort();
     }
 
-    err = setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEPORT, &(int){1}, sizeof(int));
+    //TODO para que va esta linea?
+	//err = setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEPORT, &(int){1}, sizeof(int));
     err = bind(socket_servidor, server_info->ai_addr, server_info->ai_addrlen);
     err = listen(socket_servidor, SOMAXCONN);
 

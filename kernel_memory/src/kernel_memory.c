@@ -1,4 +1,4 @@
-#include "kernel_memory/include/kernel_memory.h"
+#include "kernel_memory.h"
 
 int main() {
 

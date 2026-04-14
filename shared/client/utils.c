@@ -1,4 +1,4 @@
-#include "shared/include/utils_cliente.h"
+#include "utils.h"
 
 void* serializar_paquete(t_paquete* paquete, int bytes) {
 	void* magic = malloc(bytes);
@@ -23,6 +23,7 @@ int crear_conexion(char* ip, char* puerto) {
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_family = AF_INET;
 	hints.ai_socktype = SOCK_STREAM;
+	//hints.ai_flags = AI_PASSIVE; Esta linea no va ya que solo va cuando es servidor
 
 	err = getaddrinfo(ip, puerto, &hints, &server_info);
     if(err < 0) {

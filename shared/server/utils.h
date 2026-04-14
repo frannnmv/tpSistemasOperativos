@@ -1,5 +1,5 @@
-#ifndef UTILS_SERVIDOR_H
-#define UTILS_SERVIDOR_H
+#ifndef UTILS_H
+#define UTILS_H
 
 #include <stdio.h>
 #include <stdlib.h>
