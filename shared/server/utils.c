@@ -105,3 +105,34 @@ t_list* recibir_paquete(int socket_cliente)
 	free(buffer);
 	return valores;
 }
+
+int esperar_handshake (int socket_cliente){
+	int32_t handShake;
+	int32_t resultadoOk = 0;
+	int32_t resultError = -1;
+	size_t bytes;
+
+	bytes = recv(socket_cliente, &handShake, sizeof(int32_t), MSG_WAITALL);
+	
+	if(bytes <= 0){ //si es 0, el cliente se desconecto. Si es negativo, 
+					// hubo un error en la recepcion
+		log_error(logger, "Error al recibir el handshake");
+		return -1;
+	}
+
+	if(handShake == 1){
+		log_info(logger, "Handshake recibido correctamente");
+		bytes = send(socket_cliente, &resultadoOk, sizeof(int32_t), 0);
+	}
+	else{
+		log_error(logger, "Handshake recibido con error");
+		bytes = send(socket_cliente, &resultError, sizeof(int32_t), 0);
+	}
+
+	if(bytes != sizeof(int32_t)){
+		log_error(logger, "Error al enviar el resultado del handshake");
+		return -1;
+	}
+
+	return handShake;
+}

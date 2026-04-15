@@ -11,6 +11,7 @@ int main() {
     char* kernel_memory_port = config_get_string_value(config, "KERNEL_MEMORY_PORT");
     
     socket_cliente = crear_conexion(kernel_memory_ip, kernel_memory_port);
+
     log_info(logger, "Conectado al Kernel Memory");
 
     socket_servidor = iniciar_servidor();

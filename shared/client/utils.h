@@ -9,6 +9,7 @@
 #include <netdb.h>
 #include <string.h>
 #include <commons/log.h>
+#include <stdint.h>
 
 typedef enum {
 	MENSAJE,
@@ -29,6 +30,11 @@ typedef struct {
 
 void enviar_mensaje(char* mensaje, int socket_cliente);
 
+
+/*HANDSHAKE*/
+int32_t hacer_handshake(int fd_conexion, int32_t codigo);
+
+
 /* PAQUETES */
 
 int crear_conexion(char* ip, char* puerto);
@@ -39,5 +45,6 @@ void enviar_paquete(t_paquete* paquete, int socket_cliente);
 void eliminar_paquete(t_paquete* paquete);
 void* serializar_paquete(t_paquete* paquete, int bytes);
 void crear_buffer(t_paquete* paquete);
+
 
 #endif

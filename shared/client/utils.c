@@ -130,3 +130,12 @@ void liberar_conexion(int socket_cliente)
 {
 	close(socket_cliente);
 }
+
+/*HANDSHAKE*/
+
+int32_t hacer_handshake(int fd_conexion, int32_t codigo) {
+    int32_t result;
+    send(fd_conexion, &codigo, sizeof(int32_t), 0);
+    recv(fd_conexion, &result, sizeof(int32_t), MSG_WAITALL);
+    return result; // 0 = OK, -1 = ERROR
+}

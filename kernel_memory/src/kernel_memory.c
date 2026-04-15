@@ -10,8 +10,14 @@ int main() {
 
     while(1) {
         int socket_cliente = esperar_cliente(socket_servidor);
-        //TODO: Ver como distingir otros clientes.
-        log_info(logger,"Kernel Scheduler Conectado - fd: %d", socket_cliente);
+
+        if(handshake_servidor(socket_cliente) == 0) {
+            log_info(logger, "Handshake OK - fd: %d", socket_cliente);
+            continue;
+        }
+
+        log_warning(logger, "Handshake ERROR - fd: %d", socket_cliente);
+        close(socket_cliente);
     }
     
     return 0;
