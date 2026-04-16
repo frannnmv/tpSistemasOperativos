@@ -16,9 +16,16 @@ int main() {
 
     socket_servidor = iniciar_servidor();
     log_info(logger, "Servidor Levantado: Kernel Scheduler");
+
+    
     //TODO falta implementar el servidor 
        
-    
+    int hacer_handshake_cpu = esperar_handshake(socket_cliente);
+    if(hacer_handshake_cpu == -1){
+        log_error("Error al hacer handshake con la CPU");
+        return -1;
+    }
+
     terminar_programa(socket_cliente, logger, config);
 
     return 0;

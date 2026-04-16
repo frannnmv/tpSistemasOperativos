@@ -15,6 +15,21 @@ int main() {
     int socket_servidor = iniciar_servidor();
     log_info(logger, "Servidor Levantado: Memory Stick");
 
+    // Servidor para CPUs ------------------------------------------------ MODIFICAR ----------------------
+    char* puerto = config_get_string_value(config, "PORT");
+    int socket_servidor = iniciar_servidor(puerto);
+    log_info(logger, "Servidor Levantado: Memory Stick");
+
+    int socket_cpu = esperar_cliente(socket_servidor);
+    if(esperar_handshake(socket_cpu) != CPU) {
+        log_error(logger, "Handshake fallido con CPU");
+        return -1;
+    }
+    log_info(logger, "## CPU Conectada");
+
+    return 0;
+}
+
     
     
     return 0;

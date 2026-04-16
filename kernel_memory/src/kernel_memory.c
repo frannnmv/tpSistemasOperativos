@@ -6,6 +6,8 @@ int main() {
     t_config* config = iniciar_config("kernel_memory.config");
     
     int socket_servidor = iniciar_servidor();
+
+    
     log_info(logger, "Servidor Levantado: Kernel Memory");
 
     while(1) {
@@ -19,6 +21,8 @@ int main() {
         log_warning(logger, "Handshake ERROR - fd: %d", socket_cliente);
         close(socket_cliente);
     }
+    
+
     
     return 0;
 }

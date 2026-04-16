@@ -6,7 +6,7 @@ int iniciar_servidor(void) {
 
 	struct addrinfo hints;
     struct addrinfo* server_info;
-    struct addrinfo *p;
+ 	struct addrinfo *p;
 
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_family = AF_INET;
@@ -135,3 +135,4 @@ int esperar_handshake (int socket_cliente){
 
 	return handShake;
 }
+

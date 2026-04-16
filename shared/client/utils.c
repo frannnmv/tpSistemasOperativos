@@ -44,7 +44,7 @@ int crear_conexion(char* ip, char* puerto) {
 
     err = connect(socket_cliente, server_info->ai_addr, server_info->ai_addrlen);
     if(err == -1) {
-        fprintf(stderr, "Fallo la conexion del cliente: %s\n", strerr(errno));
+        fprintf(stderr, "Fallo la conexion del cliente: %s\n", strerror(errno));
         freeaddrinfo(server_info);
         abort();
     }
