@@ -132,10 +132,23 @@ void liberar_conexion(int socket_cliente)
 }
 
 /*HANDSHAKE*/
-
-int32_t hacer_handshake(int fd_conexion, int32_t codigo) {
+int hacer_handshake(int socket_servidor, int32_t codigo) { //codigo debe ser 1 para OK
     int32_t result;
-    send(fd_conexion, &codigo, sizeof(int32_t), 0);
-    recv(fd_conexion, &result, sizeof(int32_t), MSG_WAITALL);
+	size_t bytes;
+
+    bytes = send(socket_servidor, &codigo, sizeof(int32_t), 0);
+
+	if(bytes != sizeof(int32_t)) {
+		log_error(logger, "Error al enviar el resultado del handshake");
+		return -1;
+	}
+
+    bytes = recv(socket_servidor, &result, sizeof(int32_t), MSG_WAITALL);
+
+	if(bytes <= 0){ //si es 0, el servidor se desconecto. Si es negativo, hubo un error en la recepcion
+		log_error(logger, "Error al recibir el handshake");
+		return -1;
+	}
+	
     return result; // 0 = OK, -1 = ERROR
 }

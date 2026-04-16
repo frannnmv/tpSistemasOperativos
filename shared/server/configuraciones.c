@@ -10,7 +10,7 @@ int main(void) {
 	t_list* lista;
 	while (1) {
 		int cod_op = recibir_operacion(cliente_fd);
-		switch (cod_op) {
+/*		switch (cod_op) {
 		case MENSAJE:
 			recibir_mensaje(cliente_fd);
 			break;
@@ -25,7 +25,7 @@ int main(void) {
 		default:
 			log_warning(logger,"Operacion desconocida. No quieras meter la pata");
 			break;
-		}
+		}*/
 	}
 	return EXIT_SUCCESS;
 }

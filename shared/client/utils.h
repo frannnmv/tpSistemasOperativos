@@ -27,6 +27,13 @@ typedef struct {
 	t_buffer* buffer;
 } t_paquete;
 
+typedef enum { //lo usariamos en la parte de Memo en el handshake para que el Kernel sepa a que proceso se esta conectando
+    MEMORIA = 1,
+    CPU     = 2,
+    KERNEL  = 3
+} t_proceso;
+
+//handshake(socket_servidor, KERNEL) EJEM
 
 void enviar_mensaje(char* mensaje, int socket_cliente);
 
@@ -45,6 +52,7 @@ void enviar_paquete(t_paquete* paquete, int socket_cliente);
 void eliminar_paquete(t_paquete* paquete);
 void* serializar_paquete(t_paquete* paquete, int bytes);
 void crear_buffer(t_paquete* paquete);
+int hacer_handshake(int socket_servidor, int32_t codigo);
 
 
 #endif

@@ -114,8 +114,7 @@ int esperar_handshake (int socket_cliente){
 
 	bytes = recv(socket_cliente, &handShake, sizeof(int32_t), MSG_WAITALL);
 	
-	if(bytes <= 0){ //si es 0, el cliente se desconecto. Si es negativo, 
-					// hubo un error en la recepcion
+	if(bytes <= 0){ //si es 0, el cliente se desconecto. Si es negativo, hubo un error en la recepcion
 		log_error(logger, "Error al recibir el handshake");
 		return -1;
 	}

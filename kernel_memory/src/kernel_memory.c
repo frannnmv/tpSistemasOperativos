@@ -11,7 +11,7 @@ int main() {
     while(1) {
         int socket_cliente = esperar_cliente(socket_servidor);
 
-        if(handshake_servidor(socket_cliente) == 0) {
+        if(hacer_handshake(socket_cliente) == 0) {
             log_info(logger, "Handshake OK - fd: %d", socket_cliente);
             continue;
         }
