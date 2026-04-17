@@ -11,14 +11,6 @@
 #include <string.h>
 #include <assert.h>
 
-#define PUERTO "4444"
-
-typedef enum
-{
-	MENSAJE,
-	PAQUETE
-}op_code;
-
 extern t_log* logger;
 
 int iniciar_servidor(void);
