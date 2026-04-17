@@ -1,4 +1,4 @@
-#include "swap.h"
+#include "swap/include/swap.h"
 
 int main() {
     
@@ -8,11 +8,15 @@ int main() {
     char* kernel_memory_ip = config_get_string_value(config, "KERNEL_MEMORY_IP");
     char* kernel_memory_port = config_get_string_value(config, "KERNEL_MEMORY_PORT");
     
-    int socket_cliente = crear_conexion(kernel_memory_ip, kernel_memory_port);
+    int socket_kernel_memory = crear_conexion(kernel_memory_ip, kernel_memory_port);
+
+    if (handshake_cliente(socket_kernel_memory, SWAP) == -1) {
+        log_error(logger, "No se pudo establecer la conexion con Kernel Memory");
+        //TODO: abort?
+    }
+    
     log_info(logger, "Conectado al Kernel Memory");
     
-    //-ACA VA EL CODIGO-//
-    
-    terminar_programa(socket_cliente, logger, config);
+    terminar_programa(socket_kernel_memory, logger, config);
     return 0;
 }
