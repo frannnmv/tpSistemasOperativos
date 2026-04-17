@@ -13,7 +13,8 @@ typedef enum {
     KERNEL_MEMORY,
     MEMORY_STICK,
     IO,
-    SWAP
+    SWAP,
+    MODULO_ERROR
 } t_modulo;
 
 typedef enum {

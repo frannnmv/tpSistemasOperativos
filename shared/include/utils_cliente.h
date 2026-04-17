@@ -9,12 +9,6 @@
 #include <netdb.h>
 #include <string.h>
 #include <commons/log.h>
-
-typedef enum {
-	MENSAJE,
-	PAQUETE
-}op_code;
-
 typedef struct {
 	uint32_t size; // tamanio del payload
     uint32_t offset; //desplazamiento dentro del payload
