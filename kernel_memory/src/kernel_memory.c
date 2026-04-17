@@ -10,6 +10,10 @@ int main() {
 
     while(1) {
         int socket_cliente = esperar_cliente(socket_servidor);
+        
+        pthread_t scheduler_thread;
+        pthread_create(&scheduler_thread, NULL, &atender_scheduler, NULL);
+        pthread_detach(&scheduler_thread);
         //TODO: Ver como distingir otros clientes.
         log_info(logger,"Kernel Scheduler Conectado - fd: %d", socket_cliente);
     }
